@@ -1,0 +1,20 @@
+# Global git settings that include the alias pack.
+# Enable with: git config --global include.path ~/.config/git/aliases.gitconfig
+[include]
+	path = ~/.config/git/aliases.gitconfig
+[core]
+	editor = vi
+	autocrlf = input
+[init]
+	defaultBranch = main
+[pull]
+	rebase = true
+[push]
+	default = simple
+	followTags = true
+[fetch]
+	prune = true
+[rebase]
+	autosquash = true
+[color]
+	ui = auto

@@ -1,0 +1,17 @@
+# Short aliases grouped by intent. Include from .gitconfig.
+[alias]
+	# inspect
+	st = status --short --branch
+	lg = log --graph --oneline --decorate -n 20
+	last = log -1 --stat
+	br = branch --sort=-committerdate --format='%(refname:short) %(committerdate:relative)'
+	who = shortlog --summary --numbered --no-merges
+	# stage
+	unstage = reset HEAD --
+	stage = add --patch
+	# commit
+	amend = commit --amend --no-edit
+	fixup = commit --fixup
+	# sync
+	pushf = push --force-with-lease
+	up = pull --rebase --autostash

@@ -1,0 +1,46 @@
+# Alias inventory and guard policy shared by the installer and the tests.
+# Parsed with the Python standard library (tomllib).
+
+[pack]
+name = "git-alias-pack"
+version = "0.3.0"
+entry = ".gitconfig"
+
+[include]
+target = "~/.config/git/aliases.gitconfig"
+section = "include"
+
+[guard]
+hook = "pre-push"
+override_env = "GIT_GUARD_ALLOW_FORCE"
+protected = ["main", "master", "release"]
+
+[[alias]]
+name = "st"
+command = "status --short --branch"
+group = "inspect"
+
+[[alias]]
+name = "lg"
+command = "log --graph --oneline --decorate -n 20"
+group = "inspect"
+
+[[alias]]
+name = "br"
+command = "branch --sort=-committerdate"
+group = "inspect"
+
+[[alias]]
+name = "unstage"
+command = "reset HEAD --"
+group = "stage"
+
+[[alias]]
+name = "fixup"
+command = "commit --fixup"
+group = "commit"
+
+[[alias]]
+name = "pushf"
+command = "push --force-with-lease"
+group = "sync"
